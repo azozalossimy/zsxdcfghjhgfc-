@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بطاقة مشروع مدينة الذكريات | WEB SHOWCASE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b0a09;
+      --bg-card: #141210;
+      --bg-panel: #1c1814;
+      --gold-primary: #d4af37;
+      --gold-light: #f3d98b;
+      --gold-dark: #8c6d1f;
+      --sand-accent: #c89d66;
+      --text-main: #f7f3eb;
+      --text-muted: #bfb6a6;
+      --border-gold: rgba(212, 175, 55, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(200, 157, 102, 0.08), transparent 45%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px;
+    }
+
+    /* البطاقة الرئيسية */
+    .showcase-card {
+      width: 100%;
+      max-width: 920px;
+      background: linear-gradient(160deg, #171411 0%, #0f0d0b 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.75),
+        0 0 0 1px rgba(212, 175, 55, 0.12) inset;
+      position: relative;
+    }
+
+    /* شريط زخرفي علوي مستوحى من النقوش النجدية */
+    .najdi-pattern {
+      height: 14px;
+      width: 100%;
+      background-color: #191511;
+      background-image:
+        linear-gradient(135deg, var(--gold-primary) 25%, transparent 25%),
+        linear-gradient(225deg, var(--gold-primary) 25%, transparent 25%),
+        linear-gradient(45deg, var(--gold-primary) 25%, transparent 25%),
+        linear-gradient(315deg, var(--gold-primary) 25%, #191511 25%);
+      background-position: 10px 0, 10px 0, 0 0, 0 0;
+      background-size: 20px 14px;
+      background-repeat: repeat-x;
+      opacity: 0.85;
+    }
+
+    .card-inner {
+      padding: 36px 32px;
+    }
+
+    /* الترويسة */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .event-tag {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .title-block {
+      margin-top: 24px;
+    }
+
+    .project-title {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--gold-light), var(--gold-primary), var(--sand-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .project-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      line-height: 1.85;
+      max-width: 780px;
+    }
+
+    /* الشبكة الوسطى: صورة الموقع + المميزات */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-inner {
+        padding: 24px 20px;
+      }
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* إطار لقطة شاشة الموقع */
+    .screenshot-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: #0d0b0a;
+    }
+
+    .browser-bar {
+      background: #221d18;
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold-dark);
+    }
+
+    .dot:first-child { background: #c96a5b; }
+    .dot:nth-child(2) { background: #d4af37; }
+    .dot:nth-child(3) { background: #6b9e78; }
+
+    .url-pill {
+      margin-right: 10px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px 10px;
+      border-radius: 6px;
+      direction: ltr;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .screenshot-placeholder {
+      height: 235px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      background:
+        linear-gradient(180deg, rgba(212, 175, 55, 0.06), rgba(11, 10, 9, 0.9)),
+        repeating-linear-gradient(
+          45deg,
+          rgba(212, 175, 55, 0.03) 0px,
+          rgba(212, 175, 55, 0.03) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+    }
+
+    .screenshot-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .towers-icon {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+    }
+
+    .screenshot-hint {
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .screenshot-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* قائمة المميزات */
+    .features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .features-list li {
+      background: rgba(255, 255, 255, 0.02);
+      border-right: 3px solid var(--gold-primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    .features-list strong {
+      color: var(--gold-light);
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    /* القسم السفلي: الفريق + الرابط + QR */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 780px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .team-member {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.22);
+      padding: 12px 14px;
+      border-radius: 12px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+      color: #0b0a09;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .member-name {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .member-role {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+    }
+
+    /* صندوق الرابط و QR */
+    .link-qr-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .link-info {
+      flex: 1;
+    }
+
+    .visit-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-primary));
+      color: #0b0a09;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 10px 20px;
+      border-radius: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    .visit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.4);
+    }
+
+    .direct-url {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+      word-break: break-all;
+    }
+
+    .qr-wrapper {
+      background: #ffffff;
+      padding: 8px;
+      border-radius: 12px;
+      border: 2px solid var(--gold-primary);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .qr-wrapper img {
+      width: 96px;
+      height: 96px;
+      display: block;
+    }
+
+    .qr-label {
+      color: #141210;
+      font-size: 0.68rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <article class="showcase-card">
+    <div class="najdi-pattern"></div>
+
+    <div class="card-inner">
+      <!-- الترويسة -->
+      <header class="header">
+        <span class="badge">🏛️ WEB SHOWCASE | معرض مشاريع الويب</span>
+        <span class="event-tag">مسار الويب • عرض المشاريع النهائية</span>
+      </header>
+
+      <!-- اسم المشروع ونبذة عنه -->
+      <section class="title-block">
+        <h1 class="project-title">مدينة الذكريات</h1>
+        <p class="project-desc">
+          منصة ويب تفاعلية باللغة العربية تحوّل اللحظات والمواقف الماضية إلى أبراج ومساحات رقمية قابلة للاستكشاف،
+          بهدف حفظ الذكريات بأسلوب بصري وتفاعلي يجمع بين الحنين، التنظيم، والتحليل الذكي للقصص والتجارب.
+        </p>
+      </section>
+
+      <!-- صورة الموقع وأبرز المميزات -->
+      <section class="main-grid">
+        <!-- 3. صورة من الموقع -->
+        <div class="panel">
+          <h2 class="panel-title">🖼️ واجهة الموقع</h2>
+          <div class="screenshot-frame">
+            <div class="browser-bar">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="url-pill">https://project-pro-merazotib.vercel.app/</span>
+            </div>
+            <!-- استبدل هذا القسم بوسم <img src="screenshot.png" alt="واجهة مدينة الذكريات" /> عند إضافة لقطة الشاشة -->
+            <div class="screenshot-placeholder">
+              <div class="towers-icon">🏙️✨</div>
+              <div class="screenshot-hint">ضع لقطة شاشة الواجهة الرئيسية هنا</div>
+              <div class="screenshot-sub">استبدل هذا الصندوق بصورة الموقع (screenshot.png)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. أبرز المميزات -->
+        <div class="panel">
+          <h2 class="panel-title">⭐ أبرز المميزات</h2>
+          <ul class="features-list">
+            <li>
+              <strong>بناء أبراج الذكريات التفاعلية</strong>
+              تنظيم اللحظات والأحداث ضمن مساحات رقمية مترابطة.
+            </li>
+            <li>
+              <strong>استكشاف وسرد بصري سلس</strong>
+              تصفح الذكريات بواجهة عربية داكنة مريحة وهوية أصيلة.
+            </li>
+            <li>
+              <strong>تحليل ومرافقة ذكية</strong>
+              استخلاص المعاني والقصص من المواقف بأسلوب تفاعلي.
+            </li>
+            <li>
+              <strong>وصول فوري عبر المتصفح</strong>
+              تجربة سريعة ومتجاوبة على الجوال والكمبيوتر دون تثبيت.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. أعضاء الفريق + 6. رابط الموقع و QR Code -->
+      <section class="footer-grid">
+        <div class="panel">
+          <h2 class="panel-title">👥 فريق العمل</h2>
+          <div class="team-member">
+            <div class="avatar">ع</div>
+            <div>
+              <div class="member-name">عبد العزيز العصيمي</div>
+              <div class="member-role">تصميم وتطوير المنصة • المطور المحترف</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel link-qr-box">
+          <div class="link-info">
+            <h2 class="panel-title">🔗 استكشف الموقع مباشرة</h2>
+            <a href="https://project-pro-merazotib.vercel.app/" target="_blank" rel="noopener noreferrer" class="visit-btn">
+              زيارة مدينة الذكريات ↗
+            </a>
+            <span class="direct-url">https://project-pro-merazotib.vercel.app/</span>
+          </div>
+
+          <div class="qr-wrapper">
+            <img
+              src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://project-pro-merazotib.vercel.app/"
+              alt="QR Code لموقع مدينة الذكريات"
+            />
+            <div class="qr-label">امسح للتجربة</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="najdi-pattern"></div>
+  </article>
+
+</body>
+</html>
